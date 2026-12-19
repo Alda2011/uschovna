@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Úschovna.cz - Zásilka</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 35px 35px;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        .card {
+            width: 100%;
+            max-width: 720px;
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            margin: 20px;
+        }
+        .header {
+            background-color: #1c1c1c;
+            color: #ffffff;
+            padding: 16px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 26px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .uschovna-plus {
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        .uschovna-plus span {
+            font-size: 20px;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+        .menu-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .menu-icon div {
+            width: 26px;
+            height: 3px;
+            background-color: #ffffff;
+            border-radius: 1px;
+        }
+        .content {
+            padding: 25px 40px 30px 40px;
+        }
+        .sender {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #2b2b2b;
+            margin-bottom: 30px;
+        }
+        .sender svg {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke: #444;
+            stroke-width: 2;
+        }
+        .buttons {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .btn-download {
+            flex: 1;
+            background-color: #ffdb00;
+            color: #000000;
+            text-decoration: none;
+            text-align: center;
+            padding: 15px 10px;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-download:hover {
+            background-color: #e6c600;
+        }
+        .btn-gallery {
+            flex: 1;
+            background-color: #e8e8e8;
+            color: #a6a6a6;
+            text-align: center;
+            padding: 15px 10px;
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: not-allowed;
+        }
+        .file-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 20px 25px 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .file-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .file-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            color: #222;
+        }
+        .file-icon {
+            width: 22px;
+            height: 22px;
+            fill: #9b51e0;
+        }
+        .file-stats {
+            font-size: 14px;
+            color: #999999;
+        }
+        .file-size {
+            font-size: 18px;
+            color: #222;
+            font-weight: 400;
+        }
+        .link-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .link-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            white-space: nowrap;
+        }
+        .link-url {
+            font-size: 14px;
+            color: #999999;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .footer {
+            text-align: center;
+            padding-top: 22px;
+            font-size: 14px;
+            color: #444;
+        }
+        @media (max-width: 600px) {
+            .buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .content {
+                padding: 20px;
+            }
+            .link-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 40 40">
+                    <circle cx="20" cy="20" r="17" fill="none" stroke="#ffdb00" stroke-width="2.5" stroke-dasharray="90 25" transform="rotate(-110 20 20)"/>
+                    <polygon points="15,12 29,20 15,28" fill="#ffffff"/>
+                </svg>
+                <span><strong>úschovna.cz</strong></span>
+            </div>
+            <div class="header-right">
+                <div class="uschovna-plus">úschovna<span>+</span></div>
+                <div class="menu-icon">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="sender">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M5.5 21v-2a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4v2"/>
+                </svg>
+                <span>vám posílá zásilku</span>
+            </div>
+
+            <div class="buttons">
+                <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" class="btn-download">STÁHNOUT ZÁSILKU</a>
+                <button class="btn-gallery" disabled>ZOBRAZIT FOTOGRAFIE V GALERII</button>
+            </div>
+
+        <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="file-row" style="text-decoration: none; color: inherit;">
+            <div class="file-info">
+                <div class="file-name">
+                    <svg class="file-icon" viewBox="0 0 24 24">
+                        <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11zm-8-2l5-3-5-3v6z"/>
+                    </svg>
+                    <span><strong>ekotym-vanoce-kohut.mp4</strong></span>
+                </div>
+                <div class="file-stats">staženo 0x zbývá 30 stažení</div>
+            </div>
+            <div class="file-size">34.4 MB</div>
+        </a>
+
+
+            <div class="link-row">
+                <span class="link-label">ODKAZ NA ZÁSILKU:</span>
+                <span class="link-url">https://www.uschovna.cz/zasilka/YOU6AUEK95N6NCT4-ELA/</span>
+            </div>
+
+            <div class="footer">
+                Děkujeme Vám za použití služby Úschovna.
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
